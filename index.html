@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Chtyby | Électromécanique, Robotique & Digitalisation Industrielle</title>
+<meta id="metaDesc" name="description" content="Portfolio d'Ahmed Chtyby, élève-ingénieur en 5e année à l'ENSAM Meknès : électromécanique, robotique, systèmes embarqués, IA et IIoT. À la recherche d'un PFE à partir de février 2027.">
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#131820; --panel2:#181f29; --line:#232b37; --text:#eef2f7; --muted:#97a3b6;
+    --accent:#4aa3ff; --accent2:#7ee0b5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:68px}
+  body{
+    background:
+      radial-gradient(900px 460px at 10% -4%, rgba(74,163,255,.12), transparent 60%),
+      radial-gradient(700px 400px at 90% 6%, rgba(126,224,181,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+    background-image:linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, #000 35%, transparent 100%);
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+
+  /* ---- Nav ---- */
+  header.nav{position:sticky;top:0;z-index:30;background:rgba(11,14,20,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.05em;font-size:.92rem;color:var(--text)}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent)}
+  .nav .right{display:flex;align-items:center}
+  .nav nav a{margin-left:16px;color:var(--muted);font-size:.86rem;font-weight:500;transition:color .18s}
+  .nav nav a:hover{color:var(--text);text-decoration:none}
+  .lang{display:flex;margin-left:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+  .lang button{background:transparent;border:0;color:var(--muted);padding:5px 10px;font:700 .74rem/1 system-ui,sans-serif;cursor:pointer;letter-spacing:.06em}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#06121f}
+
+  /* ---- Compact Hero Bar ---- */
+  .hero{padding:18px 0 12px}
+  .hero-bar{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;
+    background:linear-gradient(155deg,rgba(21,28,39,.92),rgba(15,20,28,.92));
+    border:1px solid var(--line);border-radius:16px;padding:16px 22px;box-shadow:0 14px 36px rgba(0,0,0,.32)}
+  .avatar-box{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center}
+  .avatar-box::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));opacity:.45;filter:blur(8px)}
+  .avatar{position:relative;z-index:1;width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.16);background:var(--panel)}
+  .top-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+  .status-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    border:1px solid rgba(126,224,181,.4);background:rgba(126,224,181,.08);color:var(--accent2);font-size:.75rem;font-weight:600}
+  .status-pill i{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulseGreen 1.8s infinite}
+  @keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(126,224,181,.65)}70%{box-shadow:0 0 0 6px rgba(126,224,181,0)}100%{box-shadow:0 0 0 0 rgba(126,224,181,0)}}
+  .eyebrow{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  h1{font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.15;margin-bottom:4px;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:.87rem;max-width:72ch}
+  .cta{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);color:var(--text);font-weight:600;font-size:.82rem;white-space:nowrap;transition:all .18s}
+  .btn:hover{text-decoration:none;border-color:var(--accent);background:rgba(74,163,255,.09);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#2f88eb);border-color:transparent;color:#05101c;box-shadow:0 6px 18px rgba(74,163,255,.25)}
+
+  /* ---- Segment Quick Bar ---- */
+  .seg-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .seg-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:.8rem;font-weight:600;transition:all .18s}
+  .seg-pill:hover{text-decoration:none;color:var(--text);border-color:var(--accent);background:var(--panel2)}
+  .seg-pill b{color:var(--accent2);font-weight:700}
+
+  /* ---- Segments ---- */
+  section{padding:24px 0}
+  .segment{border-top:1px solid rgba(255,255,255,.06);padding-top:24px}
+  .sec-head{margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+  .sec-kicker{color:var(--accent);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+  h2{font-size:1.35rem;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:.86rem}
+
+  /* ---- Segment 1: Projets (Rover + 2x2 Vidéos) ---- */
+  .projects-layout{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:stretch}
+  .rover-panel{background:linear-gradient(160deg,#161f2d,#0e131b);border:1px solid rgba(74,163,255,.4);border-radius:18px;padding:16px;
+    display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 38px rgba(74,163,255,.1)}
+  .rover-kicker{color:var(--accent2);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .rover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .rover-stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center}
+  .rover-stat b{display:block;font-size:.95rem;color:var(--text);line-height:1.1}
+  .rover-stat span{font-size:.68rem;color:var(--muted)}
+  .phone{position:relative;width:100%;aspect-ratio:9/15;border-radius:20px;padding:6px;
+    background:#05070a;border:1px solid #2d3644;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .phone .screen{position:relative;width:100%;height:100%;border-radius:15px;overflow:hidden;background:#0b0f14;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem;text-align:center;padding:8px}
+  .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer;border-radius:15px}
+  .live{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:5px;font-size:.66rem;font-weight:700;letter-spacing:.08em;
+    padding:3px 8px;border-radius:999px;background:rgba(5,7,10,.76);backdrop-filter:blur(6px);color:#fff}
+  .live i{width:6px;height:6px;border-radius:50%;background:#ff4d4d;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.7)}70%{box-shadow:0 0 0 7px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+  .sound{position:absolute;bottom:12px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+    background:rgba(5,7,10,.76);color:#fff;font-size:.85rem;cursor:pointer;display:none}
+  .rover-info h3{font-size:1rem;line-height:1.25;margin-bottom:4px}
+  .rover-info p{font-size:.82rem;color:var(--muted);line-height:1.4}
+
+  .grid-2x2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+    transition:border-color .2s,transform .2s,box-shadow .2s}
+  .card:hover{border-color:rgba(74,163,255,.55);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  .media{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#1b2430,#121820);overflow:hidden}
+  .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .media img,.card:hover .media video{transform:scale(1.03)}
+  .media-badge{position:absolute;top:8px;right:8px;z-index:2;font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;background:rgba(11,14,20,.82);backdrop-filter:blur(6px);color:var(--accent2);border:1px solid rgba(126,224,181,.38)}
+  .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card h3{font-size:.96rem;line-height:1.25}
+  .card p{color:var(--muted);font-size:.82rem;line-height:1.4}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:7px}
+  .tag{font-size:.7rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.02)}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .exp{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:15px 18px;display:flex;flex-direction:column;gap:8px}
+  .exp.green-top{border-top-color:var(--accent2)}
+  .exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .exp h3{font-size:.98rem}
+  .exp .company{color:var(--accent);font-weight:600;font-size:.85rem;margin-top:1px}
+  .exp .date{font-size:.73rem;color:var(--accent2);border:1px solid rgba(126,224,181,.4);background:rgba(126,224,181,.06);padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .exp ul{padding-left:16px;color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:4px}
+  .exp p{color:var(--muted);font-size:.85rem}
+
+  /* ---- Segment 2: Compétitions & Parascolaire ---- */
+  .awards-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch}
+  .awards-media-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .para-list{display:flex;flex-direction:column;gap:10px}
+  .para-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:12px;padding:13px 16px;flex:1}
+  .para-card.blue{border-left-color:var(--accent)}
+  .para-card b{display:block;font-size:.94rem;margin-bottom:3px}
+  .para-card p{color:var(--muted);font-size:.83rem}
+
+  /* ---- Segment 4: Compétences ---- */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .skills div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+  .skills h3{font-size:.89rem;color:var(--accent);margin-bottom:3px}
+  .skills p{color:var(--muted);font-size:.83rem}
+
+  .edu-bar{margin-top:12px;background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;font-size:.84rem;color:var(--muted)}
+  .edu-bar strong{color:var(--text)}
+
+  /* ---- Contact ---- */
+  .contact-box{background:linear-gradient(160deg,#151c27,#10151d);border:1px solid var(--line);border-radius:16px;padding:24px 20px;text-align:center}
+  .contact-box p{color:var(--muted);max-width:48ch;margin:4px auto 14px;font-size:.88rem}
+  .meta-line{margin-top:10px;color:var(--muted);font-size:.82rem}
+  footer{border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:.8rem;text-align:center}
+
+  @media (max-width:980px){
+    .projects-layout,.awards-layout{grid-template-columns:1fr}
+    .rover-panel{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+    .skills{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:780px){
+    .hero-bar{grid-template-columns:1fr;gap:12px}
+    .cta{justify-content:flex-start}
+    .grid-2x2,.two-col,.awards-media-pair,.skills{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .rover-panel{grid-template-columns:1fr}
+    .phone{max-width:240px;margin:0 auto}
+    .nav nav a{margin-left:10px;font-size:.78rem}
+    .brand span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-dot"></span><span>AHMED CHTYBY</span></a>
+    <div class="right">
+      <nav>
+        <a href="#projets" data-i18n="nav_projects">Projets</a>
+        <a href="#parascolaire" data-i18n="nav_awards">Formation &amp; Prix</a>
+        <a href="#experiences" data-i18n="nav_exp">Expériences</a>
+        <a href="#competences" data-i18n="nav_skills">Compétences</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + BARRE DE SEGMENTS -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-bar">
+        <div class="avatar-box">
+          <img class="avatar" src="assets/photo.jpg" alt="Portrait d'Ahmed Chtyby" data-i18n-alt="alt_photo" onerror="this.style.visibility='hidden'">
+        </div>
+        <div>
+          <div class="top-meta">
+            <span class="status-pill"><i></i><span data-i18n="badge">Disponible · Stage PFE février 2027</span></span>
+            <span class="eyebrow" data-i18n="eyebrow">5ᵉ année · ENSAM Meknès</span>
+          </div>
+          <h1 data-i18n="h1">Ahmed Chtyby — Électromécanique, Robotique &amp; Industrie 4.0</h1>
+          <p class="lead" data-i18n="lead">Élève-ingénieur en 5ᵉ année à l'ENSAM Meknès (Électromécanique &amp; Digitalisation Industrielle), passionné par la conception de systèmes complets : de la carte électronique (PCB) et la mécanique jusqu'à l'embarqué, l'automatisme PLC, la vision par ordinateur (IA) et l'IIoT. Deux fois lauréat en compétition nationale de robotique, je recherche un stage PFE à partir de février 2027.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" id="cvLink" href="assets/CV_Ahmed_Chtyby.pdf" target="_blank" rel="noopener" data-i18n="btn_cv">CV PDF</a>
+          <a class="btn" href="https://www.linkedin.com/in/ahmed-chtyby-9136ab285" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:ahm5382@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="seg-bar">
+        <a class="seg-pill" href="#projets"><b>01</b> <span data-i18n="seg1">Projets &amp; Vidéos (7)</span></a>
+        <a class="seg-pill" href="#parascolaire"><b>02</b> <span data-i18n="seg2">Formation, Compétitions &amp; Parascolaire</span></a>
+        <a class="seg-pill" href="#experiences"><b>03</b> <span data-i18n="seg3">Stages Industrie (Yazaki · Lear)</span></a>
+        <a class="seg-pill" href="#competences"><b>04</b> <span data-i18n="seg4">Compétences &amp; Formation</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEGMENT 1 : PROJETS TECHNIQUES -->
+  <section id="projets" class="segment">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="kicker_proj">01 · Réalisations techniques</div>
+          <h2 data-i18n="h2_projects">Projets &amp; Démonstrations</h2>
+        </div>
+        <p class="sub" data-i18n="sub_projects">Robotique mobile, électronique embarquée, puissance, IoT et jumeau numérique.</p>
+      </div>
+
+      <div class="projects-layout">
+        <!-- Rover vedette -->
+        <aside class="rover-panel" id="rover">
+          <div class="phone">
+            <div class="live"><i></i><span data-i18n="demo">DÉMO</span></div>
+            <div class="screen" data-i18n="ph_video">Chargement…</div>
+            <video id="roverVideo" src="assets/rover.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Démonstration du rover omnidirectionnel" data-i18n-aria="alt_rover_video"></video>
+            <button class="sound" id="roverSound" type="button" aria-label="Activer le son">🔇</button>
+          </div>
+          <div class="rover-info">
+            <div class="rover-kicker" data-i18n="rover_kicker">Projet vedette</div>
+            <h3 data-i18n="rover_title">Rover omnidirectionnel IA</h3>
+            <p data-i18n="rover_p">Robot conçu de la mécanique jusqu'au code, percevant son environnement par vision par ordinateur avec double mode de pilotage.</p>
+            <div class="rover-stats">
+              <div class="rover-stat"><b>8</b><span data-i18n="rs1">axes</span></div>
+              <div class="rover-stat"><b>2</b><span data-i18n="rs2">modes</span></div>
+              <div class="rover-stat"><b>IA</b><span data-i18n="rs3">vision</span></div>
+            </div>
+            <div class="tags"><span class="tag" data-i18n="t_vision">Vision IA</span><span class="tag">Python</span><span class="tag" data-i18n="t_remote">Pilotage PC</span></div>
+          </div>
+        </aside>
+
+        <!-- 4 Projets matériels (2x2) -->
+        <div class="grid-2x2">
+          <article class="card">
+            <div class="media" data-video="assets/pcb-lora.mp4">
+              <span class="media-badge" data-i18n="b_video">Vidéo</span>
+              <img src="assets/pcb-lora.jpg" alt="Télécommande longue portée sur PCB ESP32 et LoRa" data-i18n-alt="alt_pcb">
+            </div>
+            <div class="body">
+              <h3 data-i18n="pcb_title">Télécommande LoRa 10 km sur PCB</h3>
+              <p data-i18n="pcb_p">PCB ESP32 + LoRa soudé à la main, écran OLED, télémétrie bidirectionnelle et boîtier 3D.</p>
+              <div class="tags"><span class="tag">ESP32</span><span class="tag">LoRa</span><span class="tag">PCB</span><span class="tag">3D</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media" data-video="assets/voiture-autonome.mp4">
+              <span class="media-badge" data-i18n="b_video">Vidéo</span>
+              <img src="assets/voiture-autonome.jpg" alt="Voiture autonome Arduino Mega" data-i18n-alt="alt_car">
+            </div>
+            <div class="body">
+              <h3 data-i18n="car_title">Voiture autonome (Arduino Mega)</h3>
+              <p data-i18n="car_p">Navigation autonome sur circuit via ultrasons, IR et capteur couleur TCS3200.</p>
+              <div class="tags"><span class="tag">Arduino Mega</span><span class="tag">TCS3200</span><span class="tag">L298N</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media" data-video="assets/buck.mp4">
+              <span class="media-badge" data-i18n="b_video">Vidéo</span>
+              <img src="assets/buck.jpg" alt="Convertisseur Buck intelligent" data-i18n-alt="alt_buck">
+            </div>
+            <div class="body">
+              <h3 data-i18n="buck_title">Convertisseur Buck PID (91 %)</h3>
+              <p data-i18n="buck_p">Hacheur solaire connecté sur ESP32 avec dashboard temps réel, simulé sous Proteus et PCB.</p>
+              <div class="tags"><span class="tag">PID</span><span class="tag">ESP32</span><span class="tag">Proteus</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <span class="media-badge">SIAM</span>
+              <img src="assets/agribyte.jpg" alt="AgriByte, serre IoT intelligente exposée au SIAM" data-i18n-alt="alt_agri">
+            </div>
+            <div class="body">
+              <h3 data-i18n="agri_title">AgriByte, serre IoT intelligente</h3>
+              <p data-i18n="agri_p">Serre automatisée exposée au SIAM : régulation climatique et alertes via MQTT &amp; Node-RED.</p>
+              <div class="tags"><span class="tag">ESP32</span><span class="tag">MQTT</span><span class="tag">Node-RED</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2 Projets R&D / Automatisme -->
+      <div class="two-col">
+        <article class="exp green-top">
+          <div class="exp-head">
+            <h3 data-i18n="pv_title">Jumeau Numérique PV (Projet d'expertise)</h3>
+            <span class="date" data-i18n="ongoing">En cours</span>
+          </div>
+          <p data-i18n="pv_p">Jumeau numérique 3D temps réel d'un suiveur solaire sous WebXR et Three.js, intégrant pvlib-python, OPC-UA (KepServer), AAS et double régulation (astronomique + vision).</p>
+          <div class="tags"><span class="tag">WebXR</span><span class="tag">Three.js</span><span class="tag">pvlib-python</span><span class="tag">OPC-UA / AAS</span></div>
+        </article>
+
+        <article class="exp green-top">
+          <div class="exp-head">
+            <h3 data-i18n="plc_title">Supervision industrielle &amp; Automatisme</h3>
+            <span class="date">API / PLC</span>
+          </div>
+          <p data-i18n="plc_p">Automates Siemens S7-1200 (WinCC, Profinet, Profibus DP, AS-i) avec dashboard IIoT (MQTT/OPC UA), et systèmes Grafcet/Ladder sous Schneider PL7 Pro.</p>
+          <div class="tags"><span class="tag">TIA Portal</span><span class="tag">Profinet / OPC UA</span><span class="tag">PL7 Pro</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENT 2 : FORMATION ROBOTIQUE, COMPETITIONS & PARASCOLAIRE -->
+  <section id="parascolaire" class="segment">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="kicker_aw">02 · Palmarès &amp; Vie associative</div>
+          <h2 data-i18n="h2_awards">Formation Robotique, Compétitions &amp; Parascolaire</h2>
+        </div>
+        <p class="sub" data-i18n="sub_awards">Transmission de compétences, trophées en robotique et engagement citoyen.</p>
+      </div>
+
+      <div class="awards-layout">
+        <div class="awards-media-pair">
+          <article class="card">
+            <div class="media" data-video="assets/formation.mp4">
+              <span class="media-badge" data-i18n="b_form">Formation</span>
+              <img src="assets/formation.jpg" alt="Formation robotique et Arduino à l'ENSAM" data-i18n-alt="alt_form">
+            </div>
+            <div class="body">
+              <h3 data-i18n="form_title">Formateur Robotique &amp; Arduino</h3>
+              <p data-i18n="form_p">Cours et ateliers pratiques pour les nouveaux membres du Club Robotique ENSAM.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="media">
+              <span class="media-badge" data-i18n="b_award">1ʳᵉ Place</span>
+              <img src="assets/award.jpg" alt="Remise de prix en compétition de robotique" data-i18n-alt="alt_award">
+            </div>
+            <div class="body">
+              <h3 data-i18n="award_title">2× 1ʳᵉ place · Compétitions</h3>
+              <p data-i18n="award_p">African Robotics Brains 2024 &amp; African Brain Robotic 2022/2023.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="para-list">
+          <div class="para-card">
+            <b data-i18n="aw1_t">2× 1ʳᵉ place nationale en robotique</b>
+            <p data-i18n="aw1_p">African Robotics Brains 2024 (parking &amp; inventaire automatisés) et African Brain Robotic 2022/2023 (QR codes temps réel sous Raspberry Pi).</p>
+          </div>
+          <div class="para-card blue">
+            <b data-i18n="aw3_t">Club Robotique &amp; Innovation ENSAM (5 ans) · Formateur</b>
+            <p data-i18n="aw3_p">Conception mécatronique/IoT et animation de formations Arduino (capteurs ultrasons/IR, moteurs DC L298N, mini-projet barrière intelligente).</p>
+          </div>
+          <div class="para-card blue">
+            <b data-i18n="aw4_t">Engagement Citoyen · Réhabilitation d'un parc à Meknès</b>
+            <p data-i18n="aw4_p">Financement et gestion complète de la réhabilitation d'un parc public pour enfants à Meknès via des événements culturels.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENT 3 : EXPERIENCES PROFESSIONNELLES -->
+  <section id="experiences" class="segment">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="kicker_exp">03 · Parcours en entreprise</div>
+          <h2 data-i18n="h2_exp">Expériences professionnelles</h2>
+        </div>
+        <p class="sub" data-i18n="sub_exp">Stages en industrie automobile et systèmes cyber-physiques.</p>
+      </div>
+      <div class="two-col" style="margin-top:0">
+        <article class="exp">
+          <div class="exp-head">
+            <div>
+              <h3 data-i18n="exp1_t">Stage Ingénieur (PFA) — Système Cyber-Physique 4.0</h3>
+              <div class="company">Yazaki · Kenitra</div>
+            </div>
+            <span class="date" data-i18n="exp1_d">Juillet – Août 2026</span>
+          </div>
+          <ul>
+            <li data-i18n="exp1_1">Station d'inspection par vision IA (Python, OpenCV, YOLOv8) : mesure de niveau de fluide et détection de défauts.</li>
+            <li data-i18n="exp1_2">Multi-caméras + interface Tkinter + Arduino (C++) avec architecture MQTT / Node-RED et tests Hardware-in-the-Loop.</li>
+          </ul>
+          <div class="tags"><span class="tag">YOLOv8 / OpenCV</span><span class="tag">Arduino C++</span><span class="tag">MQTT</span><span class="tag">Node-RED</span></div>
+        </article>
+
+        <article class="exp">
+          <div class="exp-head">
+            <div>
+              <h3 data-i18n="exp2_t">Stage Technique — Digitalisation industrielle</h3>
+              <div class="company">Lear Corporation · Rabat</div>
+            </div>
+            <span class="date" data-i18n="exp2_d">Juin – Août 2025</span>
+          </div>
+          <ul>
+            <li data-i18n="exp2_1">Digitalisation de la documentation équipements sous Microsoft 365 (SharePoint).</li>
+            <li data-i18n="exp2_2">Conception d'un intranet hiérarchique avec l'équipe Amélioration Continue (CI).</li>
+          </ul>
+          <div class="tags"><span class="tag">Microsoft 365</span><span class="tag">SharePoint</span><span class="tag" data-i18n="t_ci">Amélioration Continue</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENT 4 : COMPETENCES & FORMATION -->
+  <section id="competences" class="segment">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="kicker_sk">04 · Stack technique &amp; académique</div>
+          <h2 data-i18n="h2_skills">Compétences &amp; Formation</h2>
+        </div>
+      </div>
+      <div class="skills">
+        <div><h3 data-i18n="sk1_t">Systèmes embarqués &amp; électronique</h3><p data-i18n="sk1_p">ESP32, Arduino, Raspberry Pi, LoRa, I2C, RS232/RS485, PCB, Proteus, PID, PWM</p></div>
+        <div><h3 data-i18n="sk2_t">Génie électromécanique</h3><p data-i18n="sk2_p">Mécatronique, électronique de puissance, CATIA V5, AutoCAD, RDM6, ANSYS, impression 3D</p></div>
+        <div><h3 data-i18n="sk3_t">IA, logiciel &amp; données</h3><p>Python (pvlib), OpenCV, YOLOv8, WebXR, Three.js, C/C++, Java, SQL, MATLAB/Simulink, Tkinter</p></div>
+        <div><h3 data-i18n="sk4_t">Digitalisation &amp; réseaux IIoT</h3><p>Industry 4.0, Digital Twins (AAS), Edge Computing, MQTT, OPC UA (KepServer), Node-RED, Profinet, CAN, Modbus</p></div>
+        <div><h3 data-i18n="sk5_t">Automatisme &amp; contrôle</h3><p data-i18n="sk5_p">Siemens TIA Portal (S7-1200 / WinCC), Schneider PL7 Pro, PLCSIM Advanced, Grafcet, Ladder</p></div>
+        <div><h3 data-i18n="sk6_t">Cybersécurité industrielle</h3><p data-i18n="sk6_p">IEC 62443, ISO/SAE 21434, ISO 26262, segmentation IT/OT, DMZ, VPN, Wazuh, Wireshark</p></div>
+      </div>
+      <div class="edu-bar">
+        <div data-i18n="edu_txt"><strong>Formation :</strong> Élève-ingénieur en Électromécanique &amp; Digitalisation Industrielle · ENSAM Meknès (2022 – Présent) · Bac STE Mention Très Bien</div>
+        <div data-i18n="lang_txt"><strong>Langues :</strong> Arabe (maternel) · Français (B2) · Anglais (B2)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="segment">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2 data-i18n="h2_contact">Parlons-en</h2>
+        <p data-i18n="contact_p">À la recherche d'un stage PFE à partir de février 2027. Vous pouvez me joindre directement.</p>
+        <div class="cta" style="justify-content:center">
+          <a class="btn primary" href="mailto:ahm5382@gmail.com">ahm5382@gmail.com</a>
+          <a class="btn" href="tel:+212605679519">+212 605 679 519</a>
+          <a class="btn" href="https://www.linkedin.com/in/ahmed-chtyby-9136ab285" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="meta-line" data-i18n="meta_loc">Rabat / Meknès, Maroc · Permis B</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ahmed Chtyby · ENSAM Meknès</div>
+</footer>
+
+<script>
+(function(){
+  var EN = {
+    nav_projects:"Projects", nav_awards:"Training & Awards", nav_exp:"Experience", nav_skills:"Skills", nav_contact:"Contact",
+    badge:"Available · PFE Internship Feb 2027",
+    eyebrow:"5th-year · ENSAM Meknès",
+    h1:"Ahmed Chtyby — Electromechanics, Robotics &amp; Industry 4.0",
+    lead:"5th-year engineering student at ENSAM Meknès (Electromechanics & Industrial Digitalization), passionate about building end-to-end systems: from custom PCBs and mechanics to embedded firmware, PLC automation, AI computer vision, and IIoT. Two-time national robotics competition winner, seeking a PFE internship starting February 2027.",
+    btn_cv:"CV PDF",
+    seg1:"Projects & Videos (7)", seg2:"Training, Competitions & Extracurriculars", seg3:"Industry Internships (Yazaki · Lear)", seg4:"Skills & Education",
+    kicker_proj:"01 · Technical portfolio", h2_projects:"Projects &amp; Demos", sub_projects:"Mobile robotics, embedded electronics, power electronics, IoT, and digital twins.",
+    demo:"DEMO", ph_video:"Loading…", b_video:"Video", b_form:"Training", b_award:"1st Place",
+    rover_kicker:"Featured project",
+    rover_title:"Autonomous AI Rover",
+    rover_p:"Robot designed from mechanics to code, perceiving its environment with computer vision and dual driving modes.",
+    rs1:"axes", rs2:"modes", rs3:"vision",
+    t_vision:"AI Vision", t_remote:"PC Control",
+    pcb_title:"10 km LoRa Remote on Custom PCB",
+    pcb_p:"Hand-soldered ESP32 + LoRa board with OLED display, telemetry & 3D-printed case.",
+    agri_title:"AgriByte, Smart IoT Greenhouse",
+    agri_p:"Automated greenhouse exhibited at SIAM: climate control & alerts via MQTT & Node-RED.",
+    buck_title:"Smart PID Buck Converter (91%)",
+    buck_p:"Connected solar chopper on ESP32 with live dashboard, Proteus sim & custom PCB.",
+    car_title:"Autonomous Car (Arduino Mega)",
+    car_p:"Self-navigating robot using ultrasonic, IR and TCS3200 color sensors.",
+    ongoing:"Ongoing",
+    pv_title:"PV Digital Twin (Expertise Project)",
+    pv_p:"Real-time 3D digital twin for a solar tracker using WebXR, Three.js, pvlib-python, OPC-UA (KepServer), AAS and dual-layer control.",
+    plc_title:"Industrial Supervision & Automation",
+    plc_p:"Siemens S7-1200 PLCs (WinCC, Profinet, Profibus DP, AS-i) with IIoT dashboard (MQTT/OPC UA), plus Grafcet/Ladder on Schneider PL7 Pro.",
+    kicker_aw:"02 · Honors & Leadership", h2_awards:"Robotics Training, Competitions &amp; Extracurriculars", sub_awards:"Teaching, robotics trophies, and community leadership.",
+    form_title:"Robotics & Arduino Instructor",
+    form_p:"Hands-on training sessions for new ENSAM Robotics Club members.",
+    award_title:"2× 1st Place · Competitions",
+    award_p:"African Robotics Brains 2024 & African Brain Robotic 2022/2023.",
+    aw1_t:"2× National 1st Place in Robotics",
+    aw1_p:"African Robotics Brains 2024 (automated parking & inventory) and African Brain Robotic 2022/2023 (real-time QR routing on Raspberry Pi).",
+    aw3_t:"ENSAM Robotics & Innovation Club (5 yrs) · Instructor",
+    aw3_p:"Mechatronics/IoT design and Arduino workshops (ultrasonic/IR sensors, L298N DC motors, smart barrier mini-project).",
+    aw4_t:"Civic Engagement · Meknès Park Rehabilitation",
+    aw4_p:"Financed and managed the full rehabilitation of a public children's park in Meknès through cultural fundraising events.",
+    kicker_exp:"03 · Industry background", h2_exp:"Professional Experience", sub_exp:"Internships in automotive industry and cyber-physical systems.",
+    exp1_t:"Engineering Internship (PFA) — Industry 4.0 Cyber-Physical System",
+    exp1_d:"July – August 2026",
+    exp1_1:"AI vision inspection station (Python, OpenCV, YOLOv8): fluid level measurement and defect detection.",
+    exp1_2:"Multi-camera + Tkinter UI + Arduino (C++) with MQTT / Node-RED and Hardware-in-the-Loop testing.",
+    exp2_t:"Technical Internship — Industrial Digitalization",
+    exp2_d:"June – August 2025",
+    exp2_1:"Digitalized production equipment documentation via Microsoft 365 (SharePoint).",
+    exp2_2:"Designed a hierarchical intranet with the Regional Continuous Improvement (CI) team.",
+    t_ci:"Continuous Improvement",
+    kicker_sk:"04 · Technical & academic stack", h2_skills:"Skills &amp; Education",
+    sk1_t:"Embedded systems & electronics", sk1_p:"ESP32, Arduino, Raspberry Pi, LoRa, I2C, RS232/RS485, PCB, Proteus, PID, PWM",
+    sk2_t:"Electromechanical engineering", sk2_p:"Mechatronics, power electronics, CATIA V5, AutoCAD, RDM6, ANSYS, 3D printing",
+    sk3_t:"AI, software & data", sk4_t:"Digitalization & IIoT networks",
+    sk5_t:"Automation & control", sk5_p:"Siemens TIA Portal (S7-1200 / WinCC), Schneider PL7 Pro, PLCSIM Advanced, Grafcet, Ladder",
+    sk6_t:"Industrial cybersecurity", sk6_p:"IEC 62443, ISO/SAE 21434, ISO 26262, IT/OT segmentation, DMZ, VPN, Wazuh, Wireshark",
+    edu_txt:"<strong>Education:</strong> Engineering Student in Electromechanics &amp; Industrial Digitalization · ENSAM Meknès (2022 – Present) · Baccalaureate STE (Highest Honors)",
+    lang_txt:"<strong>Languages:</strong> Arabic (Native) · French (B2) · English (B2)",
+    h2_contact:"Let's talk",
+    contact_p:"Looking for a PFE internship starting February 2027. Feel free to reach out directly.",
+    meta_loc:"Rabat / Meknès, Morocco · Driving License (Type B)",
+    alt_photo:"Portrait of Ahmed Chtyby",
+    alt_rover_video:"Demonstration of the omnidirectional rover",
+    alt_pcb:"Long-range remote controller on an ESP32 and LoRa PCB",
+    alt_agri:"AgriByte, smart IoT greenhouse exhibited at SIAM",
+    alt_buck:"Smart Buck converter",
+    alt_car:"Autonomous car built on Arduino Mega",
+    alt_award:"Receiving first place robotics competition trophy",
+    alt_form:"Delivering robotics and Arduino training at ENSAM"
+  };
+  var META_EN = {
+    title:"Ahmed Chtyby | Electromechanics, Robotics & Industry 4.0",
+    desc:"Portfolio of Ahmed Chtyby, 5th-year engineering student at ENSAM Meknès: electromechanics, robotics, embedded systems, AI and IIoT. Looking for an end-of-studies internship starting February 2027."
+  };
+  var meta=document.getElementById('metaDesc');
+  var FR_TITLE=document.title, FR_DESC=meta.getAttribute('content');
+
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.dataset.fr=el.innerHTML; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ el.dataset.frAlt=el.getAttribute('alt'); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function(el){ el.dataset.frAria=el.getAttribute('aria-label'); });
+
+  function setLang(l){
+    var en = (l==='en');
+    document.documentElement.lang = en?'en':'fr';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.dataset.i18n; el.innerHTML = (en && EN[k]!==undefined) ? EN[k] : el.dataset.fr;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var k=el.dataset.i18nAlt; el.setAttribute('alt', (en && EN[k]) ? EN[k] : el.dataset.frAlt);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var k=el.dataset.i18nAria; el.setAttribute('aria-label', (en && EN[k]) ? EN[k] : el.dataset.frAria);
+    });
+    document.title = en ? META_EN.title : FR_TITLE;
+    meta.setAttribute('content', en ? META_EN.desc : FR_DESC);
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===(en?'en':'fr') ? 'true':'false'); });
+    try{ localStorage.setItem('lang', en?'en':'fr'); }catch(e){}
+  }
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+
+  var start='fr', q=(location.search.match(/[?&]lang=(fr|en)/)||[])[1];
+  if(q){ start=q; }
+  else { try{ start=localStorage.getItem('lang')||'fr'; }catch(e){} }
+  if(start!=='fr') setLang(start);
+
+  document.querySelectorAll('.media[data-video]').forEach(function(m){
+    var img=m.querySelector('img');
+    var v=document.createElement('video');
+    v.src=m.dataset.video; v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    if(img&&img.getAttribute('src')) v.poster=img.getAttribute('src');
+    v.addEventListener('loadeddata',function(){ if(img) img.remove(); m.appendChild(v); if(v.play) v.play().catch(function(){}); });
+  });
+
+  var rv=document.getElementById('roverVideo');
+  if(rv){
+    var btn=document.getElementById('roverSound'), screen=rv.parentNode.querySelector('.screen');
+    rv.addEventListener('error',function(){ rv.remove(); if(btn) btn.remove(); });
+    rv.addEventListener('loadeddata',function(){ if(screen) screen.style.display='none'; if(btn) btn.style.display='block'; });
+    if(btn) btn.addEventListener('click',function(e){ e.stopPropagation(); rv.muted=!rv.muted; btn.textContent=rv.muted?'🔇':'🔊'; });
+    rv.addEventListener('click',function(){ if(rv.paused) rv.play(); else rv.pause(); });
+  }
+})();
+</script>
+</body>
+</html>
